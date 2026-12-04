@@ -123,8 +123,19 @@ flowchart LR
 ```
 agentech/
 ├── README.md
-├── src/                          # Código fuente del proyecto
-└── Fase 1/
-    ├── Evidencias Grupales/
-    └── Evidencias Individuales/
+├── src/                                   # Código fuente (api, web, worker, db, docker-compose.yml)
+├── Fase 1/
+│   ├── Evidencias Individuales/           # 1.1 Autoevaluación de competencias, 1.2 Diario de reflexión, 1.3 Autoevaluación
+│   └── Evidencias Grupales/               # Presentación Proyecto, 1.4 Formativa, 1.5 Guía de definición, épicas del PMV
+├── Fase 2/
+│   ├── Evidencias Individuales/           # 2.1 Diario de reflexión
+│   ├── Evidencias Grupales/               # 2.4 Guía de desarrollo, 2.6 Informe final
+│   └── Evidencias Proyecto/
+│       ├── Evidencias de documentación/   # Documentos 01 a 07 (Product Vision, Backlogs, DoD, Diseño, Retrospectivas, Técnico)
+│       └── Evidencias de sistema/
+│           ├── Aplicación/                # Video de demostración del sistema
+│           └── Base de datos/             # Video de avance de la base de datos
+└── Fase 3/
+    ├── Evidencias Individuales/           # 3.1 Diario de reflexión
+    └── Evidencias Grupales/               # Presentación final del proyecto
 ```
