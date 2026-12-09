@@ -8,6 +8,7 @@ import { pool } from "../src/db.js";
 import { hechos } from "../src/rutas/admin.js";
 import { cifrasInventadas, clasificar } from "../src/rutas/alertas.js";
 import { app } from "../src/server.js";
+import { tocaSincronizar } from "../src/sincronizacion.js";
 
 let base = "";
 let servidor: ReturnType<typeof app.listen>;
@@ -275,5 +276,14 @@ describe("avisos de inventario", () => {
     assert.ok(d.fechas.stock_leido_el);
     assert.equal(d.alertas.filter((a: any) => a.tipo === "por_agotarse").length, Math.min(d.conteo.por_agotarse, d.reglas.porTipo));
     assert.ok(d.alertas.every((a: any) => a.aviso && a.accion));
+  });
+});
+
+describe("sincronización automática con Bsale", () => {
+  test("toca sin sincronización previa o cuando la última tiene 24 h o más", () => {
+    const ahora = new Date("2026-12-08T12:00:00Z");
+    assert.equal(tocaSincronizar(null, ahora), true);
+    assert.equal(tocaSincronizar(new Date("2026-12-07T12:00:00Z"), ahora), true);
+    assert.equal(tocaSincronizar(new Date("2026-12-07T12:00:01Z"), ahora), false);
   });
 });

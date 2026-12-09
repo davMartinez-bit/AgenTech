@@ -14,6 +14,7 @@ import { rutaConsulta } from "./rutas/consulta.js";
 import { rutaIngesta } from "./rutas/ingesta.js";
 import { rutaProductos } from "./rutas/productos.js";
 import { rutaRespuesta } from "./rutas/respuesta.js";
+import { programarSincronizacion } from "./sincronizacion.js";
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const especificacion = YAML.parse(readFileSync(join(aqui, "..", "openapi.yaml"), "utf-8"));
@@ -45,5 +46,8 @@ app.use((_req, res) => {
 app.use(manejarErrores);
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  app.listen(config.puerto, () => console.log(`API de AgenTech en http://localhost:${config.puerto} (docs en /docs)`));
+  app.listen(config.puerto, () => {
+    console.log(`API de AgenTech en http://localhost:${config.puerto} (docs en /docs)`);
+    programarSincronizacion();
+  });
 }

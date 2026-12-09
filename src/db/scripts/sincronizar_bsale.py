@@ -146,15 +146,19 @@ def sincronizar_catalogo(desde, api):
     print(f"Enviando {len(catalogo)} productos a {api}/ingesta")
     cuerpo = json.dumps({"origen": "bsale-api", "productos": catalogo}).encode("utf-8")
     pedido = urllib.request.Request(f"{api}/ingesta", data=cuerpo, headers={"Content-Type": "application/json"})
+    fallo = None
     try:
         with urllib.request.urlopen(pedido, timeout=300) as r:
             resultado = json.loads(r.read())
     except urllib.error.HTTPError as e:
-        resultado = json.loads(e.read())
+        resultado, fallo = json.loads(e.read()), e
     print(f"Ingesta {resultado.get('ingesta_id')}: {resultado.get('aceptados')} aceptados, "
           f"{resultado.get('rechazados')} rechazados")
     for err in resultado.get("errores", [])[:10]:
         print(f"  - fila {err['posicion']} ({err['sku']}): {err['motivo']}")
+    # Una ingesta rechazada no es una sincronización correcta: registrar() la deja en 'error'.
+    if fallo is not None:
+        raise fallo
     return resultado.get("aceptados", 0)
 
 
