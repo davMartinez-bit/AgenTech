@@ -52,3 +52,8 @@ python ../db/scripts/sincronizar_bsale.py ventas --meses 12
 ```
 
 El token va en `BSALE_ACCESS_TOKEN` dentro de `src/.env` (o en otro archivo con `--env`). Nunca se sube al repositorio.
+
+Con el token configurado, la API lo hace sola: al arrancar y luego cada hora revisa la última sincronización
+correcta del catálogo y de las ventas, y la que tenga 24 horas o más la vuelve a correr (`catalogo` seguido de
+`worker/vectorizar.py`, o `ventas --meses 1`) con el Python de `src/worker/.venv`. El resultado queda en
+`sincronizaciones_bsale` y en la consola de la API.
